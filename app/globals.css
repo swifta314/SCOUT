@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: #F8FAFB;
+    --foreground: #0A1F44;
   }
 
   body {
-    @apply bg-white text-navy-900;
+    @apply bg-background text-navy-900;
   }
 }
 

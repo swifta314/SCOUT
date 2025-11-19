@@ -40,12 +40,34 @@ SCOUT is a modern web application that connects high school track and field athl
 - **Icons**: Lucide React
 - **Font**: Inter (Google Fonts)
 
-## Design
+## Design System
 
-- **Color Scheme**: Dark navy (#102a43, #243b53) and vibrant orange (#f97316, #ea580c)
-- **Typography**: Inter font family throughout
-- **Aesthetic**: Professional, athletic, future-forward (Nike meets LinkedIn)
-- **Fully Responsive**: Mobile, tablet, and desktop optimized
+### Color Palette
+- **Primary Navy**: #0A1F44 - Professional, trustworthy foundation
+- **Accent Orange**: #FF6B35 - Energy, action, call-to-actions
+- **Data Highlight Cyan**: #00D9FF - Performance metrics, key data points
+- **Success Green**: #00C48C - Achievements, positive indicators
+- **Background**: #F8FAFB - Clean, professional workspace
+
+### Components
+- **Dashboard Cards**: Hover states with subtle shadows and cyan accents
+- **Progress Indicators**: Color-coded match scores (green = excellent, cyan = strong, orange = good)
+- **Profile Cards**: Image placeholders, stat layouts, micro-interactions
+- **Modal Overlays**: Smooth animations, detailed athlete/program views
+- **Tabbed Navigation**: Clean switching between board/search/messages
+- **CTA Buttons**: Scale animations, gradient shadows on hover
+- **Chat Interface**: Bubble design with role-specific colors
+
+### Typography
+- **Font**: Inter (all weights)
+- **Headings**: Bold, tight tracking for impact
+- **Body**: Regular weight, comfortable reading
+
+### Aesthetic
+- Professional, athletic, future-forward
+- Nike meets LinkedIn - confident but not corporate
+- Data-driven with human touch
+- **Fully Responsive**: Mobile, tablet, desktop optimized
 
 ## Getting Started
 
