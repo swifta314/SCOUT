@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase/client'
 import { Search, Filter, Download, Users, LogOut, Star } from 'lucide-react'
 import { AthleteWithPRs, EventCategory, DivisionType } from '@/lib/types/database'
+import ScoutAssistant from '@/components/ScoutAssistant'
 
 export default function CoachDashboard() {
   const router = useRouter()
@@ -13,6 +14,7 @@ export default function CoachDashboard() {
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
   const [recruitingBoard, setRecruitingBoard] = useState<Set<string>>(new Set())
+  const [userId, setUserId] = useState<string | null>(null)
 
   // Filters
   const [eventFilter, setEventFilter] = useState<EventCategory | ''>('')
@@ -35,6 +37,8 @@ export default function CoachDashboard() {
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) {
       router.push('/auth?role=coach')
+    } else {
+      setUserId(session.user.id)
     }
   }
 
@@ -464,6 +468,9 @@ export default function CoachDashboard() {
           </div>
         )}
       </main>
+
+      {/* SCOUT Assistant */}
+      <ScoutAssistant role="coach" userId={userId} />
     </div>
   )
 }

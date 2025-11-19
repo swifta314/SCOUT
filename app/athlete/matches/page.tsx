@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client'
 import { AthleteWithPRs, Program } from '@/lib/types/database'
 import { calculateProgramMatches, getMatchScoreLabel } from '@/lib/utils/matchAlgorithm'
 import { Trophy, MapPin, Users, Star, Mail, LogOut, Sparkles, Building2, GraduationCap } from 'lucide-react'
+import ScoutAssistant from '@/components/ScoutAssistant'
 
 export default function AthleteMatches() {
   const router = useRouter()
@@ -15,6 +16,7 @@ export default function AthleteMatches() {
   const [savedPrograms, setSavedPrograms] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [showContactTemplate, setShowContactTemplate] = useState<string | null>(null)
+  const [userId, setUserId] = useState<string | null>(null)
 
   useEffect(() => {
     checkAuth()
@@ -27,6 +29,7 @@ export default function AthleteMatches() {
       return
     }
 
+    setUserId(session.user.id)
     await loadAthleteAndMatches(session.user.id)
   }
 
@@ -391,6 +394,9 @@ ${athlete.first_name} ${athlete.last_name}
           </div>
         )}
       </main>
+
+      {/* SCOUT Assistant */}
+      <ScoutAssistant role="athlete" userId={userId} />
     </div>
   )
 }

@@ -9,6 +9,12 @@ SCOUT is a modern web application that connects high school track and field athl
 - **Athlete Profile Cards**: View comprehensive athlete profiles with PRs, academics, and video links
 - **Recruiting Board**: Save athletes to your recruiting board for easy tracking
 - **CSV Export**: Export your recruiting list with athlete details and performances
+- **AI SCOUT Assistant**: Chat with an AI recruiting coordinator that can:
+  - Answer natural language queries ("Show me 400m runners under 50 seconds in the Midwest")
+  - Provide data-driven athlete recommendations with reasoning
+  - Give strategic recruiting advice and timeline guidance
+  - Compare athletes side-by-side
+  - Offer division-specific recruiting best practices
 
 ### Athlete Interface
 - **Multi-Step Onboarding**: Easy-to-use flow to input PRs, academics, and preferences
@@ -16,6 +22,12 @@ SCOUT is a modern web application that connects high school track and field athl
 - **Program Discovery**: Browse programs with detailed information and match reasoning
 - **Contact Templates**: Generate personalized email templates for reaching out to coaches
 - **Save Programs**: Keep track of programs you're interested in
+- **AI SCOUT Assistant**: Chat with an AI recruiting advisor that can:
+  - Ask discovery questions to understand your priorities
+  - Recommend programs based on your profile and preferences
+  - Generate personalized outreach emails to coaches
+  - Provide timeline guidance based on your graduation year
+  - Offer confidence-building advice and realistic assessments
 
 ## Tech Stack
 
@@ -24,6 +36,7 @@ SCOUT is a modern web application that connects high school track and field athl
 - **Styling**: Tailwind CSS
 - **Database**: Supabase (PostgreSQL)
 - **Authentication**: Supabase Auth (Email + Google OAuth)
+- **AI**: Anthropic Claude API (Claude 3.5 Sonnet)
 - **Icons**: Lucide React
 - **Font**: Inter (Google Fonts)
 
@@ -40,6 +53,7 @@ SCOUT is a modern web application that connects high school track and field athl
 
 - Node.js 18+ and npm
 - A Supabase account and project
+- An Anthropic API key (for AI Assistant features)
 
 ### Installation
 
@@ -59,7 +73,10 @@ Create a `.env.local` file in the root directory:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+ANTHROPIC_API_KEY=your_anthropic_api_key
 ```
+
+Get your Anthropic API key from: https://console.anthropic.com/
 
 4. Set up the Supabase database:
    - Go to your Supabase project dashboard
@@ -110,6 +127,9 @@ Row Level Security (RLS) is enabled on all tables with policies that ensure:
 ```
 SCOUT/
 ├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.ts      # AI assistant API endpoint
 │   ├── auth/                 # Authentication pages
 │   ├── coach/
 │   │   └── dashboard/        # Coach dashboard with search/filters
@@ -119,6 +139,8 @@ SCOUT/
 │   ├── layout.tsx            # Root layout with Inter font
 │   ├── page.tsx              # Homepage with role selection
 │   └── globals.css           # Global styles
+├── components/
+│   └── ScoutAssistant.tsx    # AI chat component
 ├── lib/
 │   ├── supabase/
 │   │   └── client.ts         # Supabase client configuration
@@ -126,6 +148,7 @@ SCOUT/
 │   │   └── database.ts       # TypeScript type definitions
 │   └── utils/
 │       ├── matchAlgorithm.ts # Program matching logic
+│       ├── assistantQueries.ts # AI database queries
 │       └── cn.ts             # Utility functions
 ├── supabase/
 │   ├── schema.sql            # Database schema
@@ -134,6 +157,32 @@ SCOUT/
 ```
 
 ## Key Features Implementation
+
+### AI SCOUT Assistant
+
+Powered by Anthropic's Claude 3.5 Sonnet, the SCOUT Assistant provides intelligent, context-aware guidance for both coaches and athletes.
+
+**For Coaches:**
+- Natural language athlete search ("Show me 400m runners under 50 seconds in the Midwest")
+- Queries the database in real-time based on conversation
+- Provides recruiting strategy advice tailored to division and timeline
+- Offers data-driven insights with clear reasoning
+- Tone: Direct, experienced, partnership-focused
+
+**For Athletes:**
+- Discovery-based conversations to understand priorities
+- Timeline guidance personalized to graduation year
+- Program recommendations based on profile and preferences
+- Email template generation for coach outreach
+- Confidence-building with realistic assessments
+- Tone: Encouraging, knowledgeable, personal
+
+**Technical Implementation:**
+- API route at `/api/chat/route.ts` handles all assistant requests
+- Parses natural language queries to extract search parameters
+- Dynamically queries Supabase database based on user intent
+- Injects query results into Claude's context for informed responses
+- Role-specific system prompts ensure appropriate tone and capabilities
 
 ### Match Algorithm
 
